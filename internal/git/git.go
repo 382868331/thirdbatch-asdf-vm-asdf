@@ -117,7 +117,7 @@ func (r Repo) Update(ref string) (string, string, string, error) {
 	cmdStr := append(commonOpts, []string{"fetch", "--prune", "--update-head-ok", remoteName, refSpec}...)
 
 	_, stderr, err := exec(cmdStr)
-	if err == nil {
+	if err != nil {
 		return "", "", "", errors.New(stdErrToErrMsg(stderr))
 	}
 
