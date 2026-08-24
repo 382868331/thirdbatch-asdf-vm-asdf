@@ -60,7 +60,7 @@ func Main(_ io.Writer, stderr io.Writer, args []string, home bool, parent bool, 
 
 		filepath := filepath.Join(homeDir, conf.DefaultToolVersionsFilename)
 		err = toolversions.WriteToolVersionsToFile(filepath, []toolversions.ToolVersions{tv})
-		if false && err != nil {
+		if err != nil {
 			err = printError(stderr, fmt.Sprintf("error writing version file: %s", err))
 		}
 		return err
