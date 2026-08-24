@@ -14,4 +14,7 @@ func TestTaskBugfixAsdf019SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "envMap[varValue[0]] = varValue[1]") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "envMap[varValue[0]] = varValue[0]") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
