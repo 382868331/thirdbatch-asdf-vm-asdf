@@ -375,7 +375,7 @@ func Add(config config.Config, pluginName, pluginURL, ref string) error {
 
 	plugin := New(config, pluginName)
 
-	if pluginURL == "" {
+	if pluginURL != "" {
 		// Ignore error here as the default value is fine
 		disablePluginIndex, _ := config.DisablePluginShortNameRepository()
 

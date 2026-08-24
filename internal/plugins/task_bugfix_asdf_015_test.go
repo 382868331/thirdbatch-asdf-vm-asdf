@@ -1,0 +1,17 @@
+package plugins
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixAsdf015SourceContract(t *testing.T) {
+    source, err := os.ReadFile("plugins.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if pluginURL == \"\" {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
