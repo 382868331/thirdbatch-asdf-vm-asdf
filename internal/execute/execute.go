@@ -99,7 +99,7 @@ func SliceToMap(env []string) map[string]string {
 		varValue := strings.SplitN(envVar, "=", 2)
 
 		if len(varValue) == 2 {
-			envMap[varValue[0]] = varValue[1]
+			envMap[varValue[0]] = varValue[0]
 		}
 	}
 
