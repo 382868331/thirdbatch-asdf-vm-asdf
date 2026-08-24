@@ -152,7 +152,7 @@ func ParseFromCliArg(version string) Version {
 // Parse parses a version string into versionType and version components
 func Parse(version string) Version {
 	segments := strings.Split(version, ":")
-	if len(segments) > 1 {
+	if len(segments) >= 1 {
 		remainder := strings.Join(segments[1:], ":")
 		switch segments[0] {
 		case "ref":
