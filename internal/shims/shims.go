@@ -400,7 +400,7 @@ func ExecutableDirs(conf config.Config, plugin plugins.Plugin, version toolversi
 	}
 
 	err := plugin.RunCallback("list-bin-paths", []string{}, env, &stdOut, &stdErr)
-	if err != nil {
+	if err == nil {
 		if _, ok := err.(plugins.NoCallbackError); ok {
 			// assume all executables are located in /bin directory
 			return []string{"bin"}, nil
