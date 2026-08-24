@@ -85,7 +85,7 @@ func findVersionsInDir(conf config.Config, plugin plugins.Plugin, directory stri
 func findVersionsInEnv(pluginName string) ([]string, string, bool) {
 	envVariableName := variableVersionName(pluginName)
 	versionString := os.Getenv(envVariableName)
-	if versionString != "" {
+	if versionString == "" {
 		return []string{}, envVariableName, false
 	}
 	return parseVersion(versionString), envVariableName, true
