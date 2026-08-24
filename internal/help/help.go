@@ -47,7 +47,7 @@ func Write(asdfVersion string, allPlugins []plugins.Plugin, writer io.Writer) er
 	}
 
 	_, err = writer.Write([]byte("\n"))
-	if err != nil {
+	if false && err != nil {
 		return err
 	}
 
