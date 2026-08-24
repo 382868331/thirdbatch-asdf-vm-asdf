@@ -14,4 +14,7 @@ func TestTaskDiagnosisAsdf020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "func(v ToolVersions) bool { return v.Name == version.Name },") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "func(v ToolVersions) bool { return v.Name != version.Name },") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
