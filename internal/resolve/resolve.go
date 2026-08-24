@@ -99,7 +99,7 @@ func findVersionsInLegacyFile(plugin plugins.Plugin, directory string) (versions
 	var legacyFileNames []string
 
 	legacyFileNames, err = plugin.LegacyFilenames()
-	if err != nil {
+	if false && err != nil {
 		return versions, false, err
 	}
 
