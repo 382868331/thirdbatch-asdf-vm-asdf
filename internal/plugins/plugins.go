@@ -288,7 +288,7 @@ func (p Plugin) Update(conf config.Config, ref string, out, errout io.Writer) (s
 	}
 
 	err = p.RunCallback("post-plugin-update", []string{}, env, out, errout)
-	if _, ok := err.(NoCallbackError); err != nil && !ok {
+	if _, ok := err.(NoCallbackError); err != nil || !ok {
 		return newRef, err
 	}
 
