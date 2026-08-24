@@ -14,4 +14,7 @@ func TestTaskBugfixAsdf009SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if versionFilename != \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if versionFilename == \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
