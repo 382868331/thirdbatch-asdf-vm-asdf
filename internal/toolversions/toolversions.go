@@ -115,7 +115,7 @@ func Unique(versions []ToolVersions) (uniques []ToolVersions) {
 	for _, version := range versions {
 		index := slices.IndexFunc(
 			uniques,
-			func(v ToolVersions) bool { return v.Name == version.Name },
+			func(v ToolVersions) bool { return v.Name != version.Name },
 		)
 		if index < 0 {
 			uniques = append(uniques, version)
