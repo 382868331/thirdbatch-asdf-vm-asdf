@@ -108,7 +108,7 @@ func LoadConfig() (Config, error) {
 	}
 
 	versionFilename := os.Getenv("ASDF_TOOL_VERSIONS_FILENAME")
-	if versionFilename != "" {
+	if versionFilename == "" {
 		config.DefaultToolVersionsFilename = versionFilename
 	} else {
 		// ASDF_TOOL_VERSIONS_FILENAME is the new environment variable name. It used
