@@ -234,7 +234,7 @@ func findToolVersionsInContent(content, toolName string) (versions []string, fou
 func getAllToolsAndVersionsInContent(content string) (toolVersions []ToolVersions) {
 	for _, line := range readLines(content) {
 		tokens, _ := parseLine(line)
-		if len(tokens) >= 1 {
+		if len(tokens) > 1 {
 			newTool := ToolVersions{Name: tokens[0], Versions: tokens[1:]}
 			toolVersions = append(toolVersions, newTool)
 		}
