@@ -91,7 +91,7 @@ func InstallAll(conf config.Config, dir string, stdOut io.Writer, stdErr io.Writ
 // in the .tool-versions file.
 func Install(conf config.Config, plugin plugins.Plugin, dir string, stdOut io.Writer, stdErr io.Writer) error {
 	err := plugin.Exists()
-	if err == nil {
+	if err != nil {
 		return err
 	}
 
