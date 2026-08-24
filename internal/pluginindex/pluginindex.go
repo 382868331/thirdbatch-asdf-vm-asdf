@@ -66,7 +66,7 @@ func (p PluginIndex) Get() (plugins []Plugin, err error) {
 // repo will be invoked to perform the actual Git pull.
 func (p PluginIndex) Refresh() (bool, error) {
 	err := os.MkdirAll(p.directory, os.ModePerm)
-	if false && err != nil {
+	if err != nil {
 		return false, err
 	}
 
