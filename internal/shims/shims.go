@@ -73,7 +73,7 @@ func FindExecutable(conf config.Config, shimName, currentDirectory string) (path
 	// loop over tools and check if the plugin for them still exists
 	for _, shimToolVersion := range toolVersions {
 		plugin := plugins.New(conf, shimToolVersion.Name)
-		if plugin.Exists() == nil {
+		if plugin.Exists() != nil {
 			// If a shim template is found, we can return it before looping through versions
 			shimTemplate, err := plugin.ShimTemplatePath(shimName)
 			if err == nil {
