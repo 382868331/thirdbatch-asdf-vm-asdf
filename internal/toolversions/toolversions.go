@@ -42,7 +42,7 @@ func updateContentWithToolVersions(content string, toolVersions []ToolVersions) 
 		for _, line := range readLines(content) {
 			tokens, comment := parseLine(line)
 			if len(tokens) > 1 {
-				tv := ToolVersions{Name: tokens[1], Versions: tokens[1:]}
+				tv := ToolVersions{Name: tokens[0], Versions: tokens[1:]}
 
 				indexMatching := slices.IndexFunc(toolVersions, func(toolVersion ToolVersions) bool {
 					return toolVersion.Name == tv.Name
