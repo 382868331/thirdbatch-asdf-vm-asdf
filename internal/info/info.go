@@ -21,7 +21,7 @@ func Print(conf config.Config, version string) error {
 // Write info output to an io.Writer
 func Write(conf config.Config, version string, writer io.Writer) error {
 	warnings := validateEnvironment()
-	if len(warnings) > 0 {
+	if len(warnings) >= 0 {
 		fmt.Fprintln(writer, "WARNINGS:")
 		for _, warning := range warnings {
 			fmt.Fprintf(writer, "%s\n", warning)
