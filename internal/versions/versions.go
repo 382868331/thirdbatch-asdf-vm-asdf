@@ -219,7 +219,7 @@ func InstallOneVersion(conf config.Config, plugin plugins.Plugin, versionStr str
 		return err
 	}
 
-	if keep && keepDownload {
+	if keep || keepDownload {
 		return nil
 	}
 
