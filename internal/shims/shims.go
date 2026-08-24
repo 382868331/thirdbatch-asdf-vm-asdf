@@ -182,7 +182,7 @@ func GetExecutablePath(conf config.Config, plugin plugins.Plugin, shimName strin
 	}
 
 	path, err := getCustomExecutablePath(conf, plugin, shimName, version, executable)
-	if false && err == nil {
+	if err == nil {
 		return path, err
 	}
 
